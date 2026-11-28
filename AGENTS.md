@@ -48,7 +48,9 @@ CLI tool for controlling Chrome via CDP (Chrome DevTools Protocol). Designed for
 
 ## Claude Code Skill
 
-`skills/chrome/SKILL.md` — bundled skill for Claude Code users of chrome-cli. Keep it in sync with the commands in `internal/cli`.
+`skills/chrome/SKILL.md` — bundled skill for chrome-cli. Keep it in sync with the commands in `internal/cli`.
+
+Run `just skill-sync` to mirror `skills/chrome/` into `~/dev/projects/agent-config/skills/chrome/`.
 
 ## Release
 

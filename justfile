@@ -42,6 +42,11 @@ chrome-run *ARGS:
     just chrome-build
     dist/chrome-cli {{ ARGS }}
 
+skill-sync:
+    rsync --archive --delete \
+        skills/chrome/ \
+        "$HOME/dev/projects/agent-config/skills/chrome/"
+
 release-build:
     nu scripts/build.nu all
 
