@@ -1,13 +1,16 @@
 mod tools '.just/tools.just'
 mod go '.just/go.justfile'
+mod oxfmt '.just/oxfmt.just'
 
 export REVISION := env("REVISION", shell("git rev-parse --short HEAD"))
 
 check:
     just go::check
+    just oxfmt::check
 
 fix:
     just go::fmt-fix
+    just oxfmt::fix
 
 test:
     just go::test
