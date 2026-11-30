@@ -1,11 +1,13 @@
 package cli
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"io"
 	"os"
 	"os/signal"
+	"strings"
 
 	"github.com/alecthomas/kong"
 
@@ -94,6 +96,7 @@ func Main(args []string, env Env) int {
 		kong.Description("Control Chrome via CDP from parallel agents."),
 		kong.Vars{"version": version.Current().String()},
 		kong.Writers(env.Out, env.Err),
+		kong.Help(printHelp),
 	)
 	if err != nil {
 		return fail(env, err)
@@ -113,6 +116,20 @@ func Main(args []string, env Env) int {
 		return fail(env, err)
 	}
 	return 0
+}
+
+func printHelp(options kong.HelpOptions, ctx *kong.Context) error {
+	var buffer bytes.Buffer
+	out := ctx.Stdout
+	ctx.Stdout = &buffer
+	err := kong.DefaultHelpPrinter(options, ctx)
+	ctx.Stdout = out
+	if err != nil {
+		return err
+	}
+	help := strings.ReplaceAll(buffer.String(), "--session=STRING --port=INT", "(--session=STRING | --port=INT)")
+	_, err = io.WriteString(out, help)
+	return err
 }
 
 func fail(env Env, err error) int {

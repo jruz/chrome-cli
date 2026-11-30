@@ -23,8 +23,6 @@
       "browser-automation",
       "cdp",
       "chrome",
-      "claude",
-      "claude-code",
       "cli",
       "codex",
       "devtools-protocol"

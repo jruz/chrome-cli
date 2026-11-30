@@ -1,6 +1,6 @@
 # chrome-cli
 
-CLI tool for controlling Chrome via CDP (Chrome DevTools Protocol). Designed for parallel use by multiple Claude Code instances.
+CLI tool for controlling Chrome via CDP (Chrome DevTools Protocol). Designed for parallel use by multiple agents.
 
 ## Stack
 
@@ -46,7 +46,7 @@ CLI tool for controlling Chrome via CDP (Chrome DevTools Protocol). Designed for
 - `just install` — build and copy to `~/.local/bin/`
 - `just tools::check` — validate repository configuration
 
-## Claude Code Skill
+## Agent Skill
 
 `skills/chrome/SKILL.md` — bundled skill for chrome-cli. Keep it in sync with the commands in `internal/cli`.
 

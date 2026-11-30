@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -20,6 +21,9 @@ import (
 )
 
 func TestMain(m *testing.M) {
+	if len(os.Args) > 1 && os.Args[1] == "--cli" {
+		os.Exit(cli.Main(os.Args[2:], cli.Env{Out: os.Stdout, Err: os.Stderr}))
+	}
 	if len(os.Args) > 1 && os.Args[1] == "daemon-serve" {
 		os.Exit(cli.Main(os.Args[1:], cli.Env{Out: os.Stdout, Err: os.Stderr}))
 	}
@@ -111,6 +115,26 @@ func expectContains(t *testing.T, got, want string) {
 	if !strings.Contains(got, want) {
 		t.Fatalf("got %q, want it to contain %q", got, want)
 	}
+}
+
+func TestHelpShowsTargetAlternatives(t *testing.T) {
+	for _, args := range [][]string{{"--help"}, {"click", "--help"}} {
+		command := exec.Command(os.Args[0], append([]string{"--cli"}, args...)...)
+		output, err := command.CombinedOutput()
+		if err != nil {
+			t.Fatalf("help: %v: %s", err, output)
+		}
+		expectContains(t, string(output), "(--session=STRING | --port=INT)")
+		if strings.Contains(string(output), "--session=STRING --port=INT") {
+			t.Fatalf("help shows both targets as required: %s", output)
+		}
+	}
+}
+
+func TestTargetRequiresExactlyOneOption(t *testing.T) {
+	h := harness{}
+	expectContains(t, h.fail(t, "click", "button"), "missing flags: --session=STRING or --port=INT")
+	expectContains(t, h.fail(t, "click", "--session", "abc", "--port", "9222", "button"), "can't be used together")
 }
 
 func TestLaunchWithURLLoadsThePage(t *testing.T) {
