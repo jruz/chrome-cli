@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "platforms": {
     "x86_64-linux": {
       "asset": "chrome-cli-linux-amd64",
-      "hash": "sha256-fLisoQCYeMbppq6T8Ic2jHzA+83/poojfQRNL56sNZs="
+      "hash": "sha256-618MgLiy9lZcukV6qGg9ZGIsdEfFL/lHsvar7q8hy5c="
     },
     "aarch64-linux": {
       "asset": "chrome-cli-linux-arm64",
-      "hash": "sha256-SRar7390oDUiFE/Cr8bOHXN5jbGnvSdtMOg7zZvpm/k="
+      "hash": "sha256-uxRo1IF76lJBGoTlA8hobW7wdojUJXe4L/cvjO5Rd2g="
     },
     "x86_64-darwin": {
       "asset": "chrome-cli-darwin-amd64",
-      "hash": "sha256-dGrlhKGe23nBUgTnNnMO5o81jQ9t4oL2nrBkQ2cHcNk="
+      "hash": "sha256-EIMwFNuwh3UKfqSV2R4tXRMy/tUB4JaxiteL9UpB9t8="
     },
     "aarch64-darwin": {
       "asset": "chrome-cli-darwin-arm64",
-      "hash": "sha256-5WJbGtfgDDHFo/35+7yD2jYsnBUA2y8W0hcE+KxEfLo="
+      "hash": "sha256-BKA1W7AG3Yx4hsgtnlNCImkXRcyr+hzwwOII7XUi/r4="
     }
   }
 }
