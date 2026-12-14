@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/alecthomas/kong v1.17.0
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 )
 
 require (
